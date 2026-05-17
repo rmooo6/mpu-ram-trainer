@@ -1,0 +1,85 @@
+{
+  "theme": "Light",
+  "archetype": "1 - Organic & Earthy (Adapted for Trust and Calmness)",
+  "rationale": "The app targets users preparing for a high-stress psychological assessment. A light theme with deep navy, white, and soft blue accents conveys authority without being clinical or scary. It ensures maximum readability for bilingual interfaces.",
+  "colors": {
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "primary": "#0F172A",
+    "accent": "#3B82F6",
+    "text_primary": "#0F172A",
+    "text_secondary": "#64748B",
+    "evaluation": {
+      "strong": "#34D399",
+      "good": "#60A5FA",
+      "medium": "#FBBF24",
+      "weak": "#F87171"
+    },
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "latin_font": "Outfit",
+    "arabic_font": "IBM Plex Sans Arabic",
+    "headings": {
+      "weight": "600",
+      "tracking": "tracking-tight",
+      "sizes": {
+        "h1": "text-4xl",
+        "h2": "text-2xl sm:text-3xl",
+        "h3": "text-xl",
+        "h4": "text-lg"
+      }
+    },
+    "body": {
+      "weight": "400",
+      "size": "text-base",
+      "leading": "leading-relaxed"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Mobile-first bento grid. High negative space. Touch-friendly.",
+    "scale": "Generous spacing: p-6, p-8 for cards.",
+    "cards": "Flat surfaces with subtle shadow-sm, rounded-2xl or rounded-3xl, 1px border-slate-100.",
+    "rtl_ltr_rules": [
+      "Use logical properties exclusively (e.g., ps-4, ms-4 instead of pl-4, ml-4).",
+      "Set <html dir='rtl'> or <html dir='ltr'> dynamically based on selected language.",
+      "Flip directional icons (chevrons, back arrows), but keep neutral icons (mic, play) static.",
+      "Keep numeric inputs (Promille, Dates) in LTR format even in Arabic mode for clear data entry."
+    ]
+  },
+  "components": {
+    "buttons": "Large tap targets (min-h-[56px]), rounded-full or rounded-2xl for primary actions.",
+    "microphone": "Prominent soft blue button. When active, use Framer Motion for a smooth radiating scale/pulse animation (ring-4 ring-blue-300/50).",
+    "evaluation_card": "No percentage scores. Use text-based feedback with corresponding soft evaluation colors. Structured bento layout for missing elements vs strong elements.",
+    "progress_indicator": "Soft linear progress bars using accent color. No gamified 'failure' states."
+  },
+  "animations": {
+    "transitions": "Use spring animations for card expansions. Fade-in for language switching.",
+    "mic_pulse": "Scale up and opacity pulse on the outer ring to indicate recording state."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "onboarding_hero",
+        "url": "https://static.prod-images.emergentagent.com/jobs/667a9fcd-0f43-4fbf-a1f1-e3d625e82ab6/images/29db429bf25d06e7856cfc1a90115b83e24cb91efbdcbff8873490fd35ab123d.png",
+        "description": "Minimalist vector illustration of a mountain path pointing forward, using soft blue, white, and dark navy."
+      },
+      {
+        "category": "dashboard_bg",
+        "url": "https://static.prod-images.emergentagent.com/jobs/667a9fcd-0f43-4fbf-a1f1-e3d625e82ab6/images/aced789564504d16371968f2291d3522db0dee94117e50b6de861358359487ac.png",
+        "description": "Abstract minimalist background with soft gradients of light gray and pale soft blue."
+      }
+    ]
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text contrast meets APCA/WCAG standards.",
+    "test_attributes": "All interactive elements MUST have data-testid (e.g., data-testid='record-answer-button')."
+  },
+  "instructions_to_main_agent": [
+    "Use Tailwind logical properties (e.g., start-*, end-*, ps-*, pe-*) instead of physical left/right properties to seamlessly support Arabic RTL and German LTR.",
+    "Implement Shadcn UI, but customize components heavily to remove the default 'Vercel look'. Increase border-radius to rounded-2xl, use generous padding.",
+    "Do NOT use percentage indicators or success rates on the Evaluation Card. Use text labels 'Needs improvement', 'Medium answer', 'Good answer', 'Strong training answer'.",
+    "Include JWT auth and guest mode as per requirements.",
+    "The app is Mobile-first hybrid fullstack. Ensure all inputs are accessible on mobile without zooming."
+  ]
+}
